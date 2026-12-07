@@ -90,15 +90,11 @@ public:
     {
         return len();
     }
-
-    // Очищает строку.
     void erase()
     {
         if (str != nullptr)
             str[0] = '\0';
     }
-
-    // Заменяет count символов, начиная с pos, строкой newText.
     void replace(int pos, int count, const char* newText)
     {
         int oldLength = len();
@@ -129,8 +125,6 @@ public:
         delete[] str;
         str = newStr;
     }
-
-    // Возвращает символ по индексу. Если индекс неправильный, возвращает '\0'.
     char at(int index) const
     {
         if (index < 0 || index >= len())
@@ -178,6 +172,20 @@ int main()
     std::cout << "Введённая строка: " << first.c_str() << '\n';
     std::cout << "Длина строки: " << first.length() << '\n';
 
+    MyString copied(first);
+    MyString assigned;
+    assigned = first;
+
+    std::cout << "Копия через конструктор: " << copied.c_str() << '\n';
+    std::cout << "Копия через присваивание: " << assigned.c_str() << '\n';
+
+    MyString moved(std::move(copied));
+    MyString moveAssigned;
+    moveAssigned = std::move(assigned);
+
+    std::cout << "Строка после перемещения конструктором: " << moved.c_str() << '\n';
+    std::cout << "Строка после перемещения присваиванием: " << moveAssigned.c_str() << '\n';
+
     int pos;
     int count;
     char replacement[256];
@@ -206,3 +214,4 @@ int main()
 
     return 0;
 }
+
